@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas 🎄</title>
+<meta name="claude:search" content="A Vietnamese Christmas greeting page with falling snow, a sparkling snow globe holding a spinning tree and snowmen, and a card that opens to a holiday wish. Tap the globe to shake it.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0d1440;--deep:#2a1457;--gold:#ffd97a;--red:#c8204a;--paper:#fff8ef;--ink:#4a1d3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 35%,var(--deep),var(--night) 70%) var(--night);color:var(--paper);font-family:'Be Vietnam Pro',sans-serif;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;overflow-x:hidden}
+h1{font:700 clamp(2.4rem,10vw,4rem)/1.3 'Dancing Script',cursive;background:linear-gradient(100deg,var(--gold) 30%,#fff 50%,var(--gold) 70%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;padding:0 8px}
+@keyframes shine{to{background-position:-250% 0}}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.globe{width:min(86vw,360px);position:relative}
+#ball{width:100%;aspect-ratio:1;display:block;border-radius:50%;cursor:pointer;box-shadow:0 0 50px #9fc4ff66,inset 0 0 40px #fff3}
+.base{width:72%;height:60px;margin:-14px auto 0;position:relative;border-radius:14px 14px 30px 30px;background:linear-gradient(90deg,#6e0f2c,var(--red) 45%,#6e0f2c);border-top:6px solid var(--gold);box-shadow:0 14px 30px #0008;font:700 1.4rem/50px 'Dancing Script',cursive;color:var(--gold)}
+button{font:600 1rem 'Be Vietnam Pro',sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#open{margin-top:8px;padding:14px 28px;border:0;border-radius:99px;background:linear-gradient(135deg,#ffe9a8,#ffb84d);color:var(--ink);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 30px var(--gold)}}
+dialog{margin:auto;border:0;background:none;padding:0;width:min(92vw,420px);height:min(86vh,560px);overflow:visible;color:var(--ink)}
+dialog::backdrop{background:#070a22cc}
+.card{position:relative;width:100%;height:100%;perspective:1400px}
+.inside,.cover{position:absolute;inset:0;border-radius:18px;border:3px solid var(--gold)}
+.inside{background:var(--paper);overflow-y:auto;padding:26px 24px;line-height:1.75}
+.inside p{margin-bottom:14px}
+.sign{font:700 1.7rem/1.5 'Dancing Script',cursive;color:var(--red)}
+#close{border:2px solid var(--red);background:none;color:var(--red);border-radius:99px;padding:8px 24px;margin-top:12px}
+.cover{background:radial-gradient(circle,#e02b57,#7a0f31);display:grid;place-content:center;gap:10px;color:var(--gold);font:700 2.4rem 'Dancing Script',cursive;transform-origin:left;transition:transform 1.3s cubic-bezier(.6,0,.2,1),opacity .5s .7s;backface-visibility:hidden;pointer-events:none}
+.cover span{font-size:5rem;animation:pulse 1.5s infinite;border-radius:50%}
+.opened .cover{transform:rotateY(-160deg);opacity:0}
+#music{position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:6;border:2px solid var(--gold);background:#2a1457cc;color:var(--gold);border-radius:99px;padding:8px 14px}
+#ball{animation:glow 2.5s ease-in-out infinite}
+.globe{animation:float 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 85px #ffd97aaa,0 0 30px #fff8,inset 0 0 50px #fff6}}
+@keyframes float{50%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<button id="music" aria-pressed="false">🔇 Bật nhạc</button>
+<h1>Merry Christmas</h1>
+<div class="globe">
+  <canvas id="ball" width="720" height="720" aria-label="Quả cầu tuyết, chạm để lắc"></canvas>
+  <div class="base">✨ 2026 ✨</div>
+</div>
+<button id="open">💌 Bấm vào mở thiệp nè</button>
+
+<dialog id="dlg" aria-label="Thiệp Giáng Sinh">
+  <div class="card" id="card">
+    <div class="inside">
+      <p>Chúc mừng bạn đã có 1 năm thật rực rỡ theo cách riêng của mình nè!!! 🥳</p>
+      <p>Chúc bạn mùa giáng sinh này và thêm nhiều mùa giáng sinh nữa đều hạnh phúc an lành và luôn giữ được năng lượng tràn đầy sức sống và hơn nữa nheee 😘</p>
+      <p>Save the best for last, chúc bạn sẽ lun tìm thấy được lý tưởng, hạnh phúc, giào sang phú quý và cũng được lý tưởng, hạnh phúc, giào sang phú quý tìm thấy nhe :vvv hẹhẹ</p>
+      <p class="sign">Merry Xmas &amp; Happy New Year 🎁😘🎀🎄🐐</p>
+      <p class="sign" style="text-align:right">From Hồng Zũ dễ thưn</p>
+      <button id="close">Gấp thiệp lại</button>
+    </div>
+    <div class="cover"><span>🎄</span>Gửi bạn nè</div>
+  </div>
+</dialog>
+
+<script>
+const R=Math.random, TAU=Math.PI*2;
+const sky=document.getElementById('sky'), s=sky.getContext('2d');
+const ball=document.getElementById('ball'), g=ball.getContext('2d');
+const dlg=document.getElementById('dlg'), card=document.getElementById('card');
+let W,H,shake=0,bits=[];
+function size(){W=sky.width=innerWidth;H=sky.height=innerHeight}
+size();addEventListener('resize',size);
+const flakes=n=>Array.from({length:n},()=>({x:R(),y:R(),r:R()*2.5+.8,v:R()*.0012+.0005,p:R()*TAU}));
+const outer=flakes(110), inner=flakes(130);
+const lights=Array.from({length:60},(_,i)=>({h:i/60,a:i*.62,c:['#ffd97a','#ff6b8b','#7ee8ff','#fff'][i%4]}));
+
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+function star(c,x,y,r,col){c.fillStyle=col;c.beginPath();for(let i=0;i<10;i++){const a=i*TAU/10-TAU/4,d=i%2?r*.42:r;c.lineTo(x+Math.cos(a)*d,y+Math.sin(a)*d)}c.fill()}
+function snow(c,list,w,h,t,boost){for(const f of list){f.y=(f.y+f.v*(2+boost*8))%1;const x=f.x*w+Math.sin(t+f.p)*(8+boost*60),y=f.y*h;c.globalAlpha=.55+.45*Math.sin(t*3+f.p);dot(c,x,y,f.r*(w>700&&c===g?2:1),'#fff')}c.globalAlpha=1}
+const glints=n=>Array.from({length:n},()=>({x:R(),y:R(),r:R()*9+5,p:R()*TAU,c:['#fff','#ffd97a','#bfe9ff','#ffb3c7'][R()*4|0]}));
+const skyGlints=glints(45), ballGlints=glints(35);
+function sparkle(c,list,w,h,t){for(const q of list){const k=Math.pow(Math.max(0,Math.sin(t*2.5+q.p)),4);if(k<.02)continue;const x=q.x*w,y=q.y*h,r=q.r*k*1.6;c.fillStyle=q.c;c.shadowColor=q.c;c.shadowBlur=14;c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill()}c.shadowBlur=0}
+function tree(t){
+  g.fillStyle='#6b3f23';g.fillRect(340,520,40,60);
+  [[370,550,170],[280,460,140],[200,370,105]].forEach(([top,bot,w])=>{
+    const gr=g.createLinearGradient(360-w,0,360+w,0);gr.addColorStop(0,'#0b5d46');gr.addColorStop(.5,'#22a06b');gr.addColorStop(1,'#07432f');
+    g.fillStyle=gr;g.beginPath();g.moveTo(360,top-30);g.lineTo(360+w,bot);g.quadraticCurveTo(360,bot+40,360-w,bot);g.fill()});
+  for(const l of lights){const a=l.a+t,z=Math.cos(a);if(z<0)continue;
+    const x=360+Math.sin(a)*(15+l.h*140),y=200+l.h*345;
+    g.shadowColor=l.c;g.shadowBlur=18;dot(g,x,y,4+3*z*(.6+.4*Math.sin(t*9+l.a*3)),l.c)}
+  g.shadowColor='#ffd97a';g.shadowBlur=40;star(g,360,165,34+4*Math.sin(t*4),'#ffd97a');g.shadowBlur=0;
+}
+function snowman(x,y,k){
+  g.save();g.translate(x,y);g.scale(k,k);
+  dot(g,0,0,42,'#f4f8ff');dot(g,0,-58,30,'#fff');
+  g.fillStyle='#c8204a';g.fillRect(-28,-36,56,12);g.fillRect(10,-34,12,36);g.fillRect(-20,-112,40,30);g.fillRect(-30,-86,60,8);
+  dot(g,-10,-64,4,'#222');dot(g,10,-64,4,'#222');dot(g,0,-10,4,'#222');dot(g,0,8,4,'#222');
+  g.fillStyle='#ff8c2b';g.beginPath();g.moveTo(0,-58);g.lineTo(26,-52);g.lineTo(0,-48);g.fill();
+  g.restore();
+}
+function gift(x,y,k){g.save();g.translate(x,y);g.scale(k,k);g.fillStyle='#e02b57';g.fillRect(-30,-30,60,60);g.fillStyle='#ffd97a';g.fillRect(-6,-30,12,60);g.fillRect(-30,-6,60,12);dot(g,-10,-38,10,'#ffd97a');dot(g,10,-38,10,'#ffd97a');g.restore()}
+
+let last=0,t=0;
+function frame(now){
+  const dt=Math.min(now-last,50)/1000;last=now;t+=dt;shake*=.97;
+  s.clearRect(0,0,W,H);snow(s,outer,W,H,t,0);sparkle(s,skyGlints,W,H,t);
+  bits=bits.filter(b=>b.life>0);
+  for(const b of bits){b.x+=b.vx;b.y+=b.vy;b.vy+=.12;b.life-=.012;s.globalAlpha=Math.max(b.life,0);star(s,b.x,b.y,b.r,b.c)}
+  s.globalAlpha=1;
+  const bg=g.createLinearGradient(0,0,0,720);bg.addColorStop(0,'#152565');bg.addColorStop(1,'#7b8fe0');
+  g.fillStyle=bg;g.fillRect(0,0,720,720);
+  for(let i=0;i<30;i++){g.globalAlpha=.5+.5*Math.sin(t*2+i);star(g,(i*173)%720,(i*97)%380+30,5,'#fff')}
+  g.globalAlpha=1;
+  g.fillStyle='#eef4ff';g.beginPath();g.ellipse(360,680,420,150,0,0,TAU);g.fill();
+  const items=[0,1,2,3].map(i=>{const a=t*.7+i*TAU/4,z=Math.cos(a);return{i,z,x:360+Math.sin(a)*220,y:575+z*50,k:.9+z*.25}});
+  items.sort((a,b)=>a.z-b.z);
+  const show=o=>o.i%2?gift(o.x,o.y,o.k):snowman(o.x,o.y,o.k);
+  items.filter(o=>o.z<0).forEach(show);tree(t);items.filter(o=>o.z>=0).forEach(show);
+  snow(g,inner,720,720,t,shake);sparkle(g,ballGlints,720,720,t);
+  g.strokeStyle='#fff8';g.lineWidth=16;g.lineCap='round';g.beginPath();g.arc(360,360,325,3.5,4.3);g.stroke();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function burst(x,y){for(let i=0;i<90;i++){const a=R()*TAU,v=R()*7+2;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,r:R()*7+3,life:1,c:['#ffd97a','#ff6b8b','#7ee8ff','#fff'][i%4]})}}
+ball.onclick=e=>{shake=1;burst(e.clientX,e.clientY)};
+document.getElementById('open').onclick=()=>{
+  dlg.showModal();card.classList.remove('opened');
+  setTimeout(()=>{card.classList.add('opened');burst(W/2,H/3)},700);
+};
+document.getElementById('close').onclick=()=>dlg.close();
+// đưa lớp pháo hoa vào trong thiệp khi mở, để không bị hộp thoại che
+new MutationObserver(()=>(dlg.open?dlg:document.body).prepend(sky)).observe(dlg,{attributes:true,attributeFilter:['open']});
+// Nhạc Jingle Bells (giai điệu cổ) tự tổng hợp kiểu tiếng chuông
+const notes='E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1 D1 E4 F1 F1 F1 F1 F1 E1 E1 E1 G1 G1 F1 D1 C4'.split(' ');
+const hz={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99};
+const mb=document.getElementById('music');
+let ac,timer,n=0,on=false;
+function ding(f,len,vol){const o=ac.createOscillator(),a=ac.createGain(),at=ac.currentTime;o.type='triangle';o.frequency.value=f;a.gain.setValueAtTime(vol,at);a.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(a).connect(ac.destination);o.start(at);o.stop(at+len)}
+function play(){const note=notes[n++%notes.length],beats=+note[1];ding(hz[note[0]],beats*.28+.25,.18);ding(hz[note[0]]*2,.2,.04);timer=setTimeout(play,beats*280)}
+function music(want){if(want===on)return;on=want;clearTimeout(timer);if(on){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();play()}mb.textContent=on?'🔊 Tắt nhạc':'🔇 Bật nhạc';mb.setAttribute('aria-pressed',on)}
+mb.onclick=()=>music(!on);
+// trình duyệt chỉ cho phát nhạc sau khi người xem chạm vào trang
+for(const el of [ball,document.getElementById('open')])el.addEventListener('click',()=>music(true));
+</script>
+</body>
+</html>
